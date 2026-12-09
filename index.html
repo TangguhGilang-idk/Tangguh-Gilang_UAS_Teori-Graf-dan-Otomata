@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Otomata Lab – Simulator DFA &amp; NFA</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Otomata Lab</h1><p>Simulator DFA &amp; NFA langkah demi langkah</p></header>
+<main>
+<div>
+  <section class="panel">
+    <h2>Definisi mesin</h2>
+    <select id="preset" aria-label="Contoh mesin"></select>
+    <div class="fields">
+      <label for="fStates">States (Q)</label>
+      <input type="text" id="fStates" placeholder="q0, q1, q2" autocomplete="off">
+      <label for="fAlpha">Alphabet (Σ)</label>
+      <input type="text" id="fAlpha" placeholder="a, b" autocomplete="off">
+      <label for="fStart">State awal</label>
+      <input type="text" id="fStart" placeholder="q0" autocomplete="off">
+      <label for="fFinal">State akhir (F)</label>
+      <input type="text" id="fFinal" placeholder="q2" autocomplete="off">
+      <label for="fTrans">Transisi</label>
+      <textarea id="fTrans" spellcheck="false" placeholder="q0,a -> q1&#10;q1,b -> q0,q2"></textarea>
+    </div>
+    <div class="row"><button class="go" id="apply">Gambar mesin</button><button class="alt" id="clear">Kosongkan</button></div>
+    <div class="err" id="err" role="alert"></div>
+    <p class="hint">Pisahkan dengan koma. Satu transisi per baris, format <code>asal,simbol -&gt; tujuan1,tujuan2</code>. Pakai <code>ε</code> atau <code>eps</code> untuk transisi kosong. Diagram diperbarui otomatis saat Anda mengetik.</p>
+  </section>
+  <section class="panel">
+    <h2>Uji string</h2>
+    <input type="text" id="str" value="aabab" placeholder="Contoh: aabb (kosongkan untuk string ε)" aria-label="String uji" autocomplete="off">
+    <div class="row">
+      <button class="go" id="bStart">Start / Reset</button>
+      <button class="alt" id="bBack">Step Backward</button>
+      <button class="alt" id="bFwd">Step Forward</button>
+      <button id="bRun">Run All</button>
+    </div>
+  </section>
+</div>
+<div>
+  <section class="panel stage">
+    <div class="stagebar"><span><span class="chip type" id="type">-</span> <span class="chip" id="info">Seret node untuk mengatur posisi</span></span><span class="chip" id="status">Siap</span></div>
+    <svg id="svg" viewBox="0 0 820 500" aria-label="Diagram state"></svg>
+  </section>
+  <section class="panel">
+    <h2>Pita input</h2>
+    <div class="tape" id="tape"></div>
+    <ul class="log" id="log"></ul>
+  </section>
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
